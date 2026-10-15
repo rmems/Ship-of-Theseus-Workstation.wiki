@@ -1,26 +1,45 @@
+![banner](images/banner.jpg)
+
 # Ship of Theseus | AI/HPC Research Node — Wiki
 
-**Ship-of-Theseus-Workstation** is the infrastructure record for the Ship of Theseus
-node: a single-node AI/HPC research workstation (AMD Ryzen 9 9950X, RTX 5080 16 GB,
-64 GB DDR5-6000, Fedora Linux) used as a local execution and validation platform
-for AI/ML systems engineering, agentic systems, GPU/CUDA work, neuromorphic
+**Ship-of-Theseus-Workstation** is the infrastructure record for the Ship of Theseus node: a
+single-node AI/HPC research workstation (AMD Ryzen 9 9950X, ASUS ProArt RTX 5080 16 GB, 64 GB
+DDR5-6000, Fedora Linux — per the [README](https://github.com/rmems/Ship-of-Theseus-Workstation/blob/8c2cb25/README.md) and
+[configs/node-provenance.toml](https://github.com/rmems/Ship-of-Theseus-Workstation/blob/8c2cb25/configs/node-provenance.toml)) used as a local execution and
+validation platform for AI/ML systems engineering, agentic systems, GPU/CUDA work, neuromorphic
 computing, FPGA/RTL validation, and self-hosted CI.
 
-The repository documents the **platform** research projects run on. Application
-code lives in its own project repos; this repo owns node-level concerns —
-hardware, drivers, runtimes, reproducibility practices, and runbooks.
+The repository documents the **platform** research projects run on. Application code lives in
+its own project repos; this repo owns node-level concerns — hardware, drivers, runtimes,
+reproducibility practices, and runbooks.
 
 ## Pages
 
-- [[Getting-Started]] — Clone the repo, verify the node, and collect a baseline.
+- [[Getting-Started]] — clone, collect a baseline, generate a sanitized report, check runner health
+- [[Architecture]] — repo layout and the baseline → verify → report → runner-health evidence flow
+- [[Scripts-and-Collectors]] — every script under `scripts/`, its output, and exit behaviour
+- [[Runner-Operations]] — self-hosted runner rules, `runner-health.sh`, and recovery
+- [[Workload-Catalog]] — workload classes, execution mode, and provenance hooks
+- [[Change-Log]] — infrastructure change-log convention and entry format
+- [[Continuous-Integration]] — Portable CI (ShellCheck) and System report workflows
+
+## Recent changes (code HEAD `8c2cb25`)
+
+- **#14** — `scripts/runner-health.sh`: self-hosted runner health check plus runbook updates.
+- **#15** — workload catalog gains **Execution mode** and **Provenance hook** columns.
+- **#16** — `docs/change-log.md`: infrastructure change-log convention (no entries yet).
+- Earlier: #17 output-path TOCTOU fix across collectors, #18 Portable CI with ShellCheck,
+  #19 cleanup of the inventory directory on collection failure, #13 sanitized system report,
+  #11 reproducible node baseline.
 
 ## Key repo docs
 
-- `docs/node-baseline.md` — reproducible node baseline and collector usage
-- `docs/self-hosted-runner.md` — self-hosted GitHub Actions runner runbook
-- `docs/backup-recovery.md` — backup and recovery notes
-- `docs/workload-catalog.md` — workload catalog
-- `docs/system-report.md` — sanitized system-report artifact documentation
+- [docs/node-baseline.md](https://github.com/rmems/Ship-of-Theseus-Workstation/blob/8c2cb25/docs/node-baseline.md) — reproducible node baseline and collector usage
+- [docs/system-report.md](https://github.com/rmems/Ship-of-Theseus-Workstation/blob/8c2cb25/docs/system-report.md) — sanitized system-report artifact
+- [docs/self-hosted-runner.md](https://github.com/rmems/Ship-of-Theseus-Workstation/blob/8c2cb25/docs/self-hosted-runner.md) — self-hosted runner runbook
+- [docs/backup-recovery.md](https://github.com/rmems/Ship-of-Theseus-Workstation/blob/8c2cb25/docs/backup-recovery.md) — backup, recovery, and change procedure
+- [docs/workload-catalog.md](https://github.com/rmems/Ship-of-Theseus-Workstation/blob/8c2cb25/docs/workload-catalog.md) — workload catalog
+- [docs/change-log.md](https://github.com/rmems/Ship-of-Theseus-Workstation/blob/8c2cb25/docs/change-log.md) — infrastructure change log
 
 ## Engineering principles (short)
 
@@ -29,3 +48,7 @@ hardware, drivers, runtimes, reproducibility practices, and runbooks.
 3. Infrastructure as an engineering artifact.
 4. Project isolation — research code stays in its own repo.
 5. Evolution is expected — leave an auditable trail.
+6. Independent work should create evidence.
+
+---
+*Maintained by Wiki Keeper (Grok Bot), written from code at `8c2cb25`.*

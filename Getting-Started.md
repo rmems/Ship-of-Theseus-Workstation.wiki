@@ -43,7 +43,9 @@ serial numbers, UUIDs, IP addresses, mount paths, and raw command output.
 Install its only dependency first:
 
 ```bash
-pip install -r requirements.txt   # jsonschema[format]>=4.23,<5
+python3 -m pip install -r requirements.txt   # jsonschema[format]>=4.23,<5
+scripts/theseus-report collect          # new timestamped dir under benchmarks/
+scripts/theseus-report validate <dir>/system-report.json
 ```
 
 ## 4. Self-hosted runner
@@ -51,10 +53,26 @@ pip install -r requirements.txt   # jsonschema[format]>=4.23,<5
 If the node will run GitHub Actions workloads, follow the runbook in
 `docs/self-hosted-runner.md` — dedicated runner identity, least-privilege
 access, and verified capability labels only (e.g. add `cuda` only after
-environment verification passes).
+environment verification passes). Check runner-relevant health with:
+
+```bash
+scripts/runner-health.sh                      # report under benchmarks/runner-health-<UTC>-<pid>.txt
+RUNNER_HEALTH_RUNNER_DIR=/path/to/actions-runner \
+RUNNER_HEALTH_SERVICE_NAME=<runner-service> scripts/runner-health.sh
+```
+
+Exit `0` = all checks passed, `1` = a check failed (report written), `2` =
+configuration/output-path failure (no report). See [[Runner-Operations]].
+
+## 5. Record infrastructure changes
+
+Meaningful hardware, firmware, Fedora, driver, CUDA, or runner changes get a
+dated entry in `docs/change-log.md` (see [[Change-Log]]), following the change
+procedure in `docs/backup-recovery.md`.
 
 ## Next steps
 
 - Read `docs/node-baseline.md` for baseline interpretation and provenance notes.
 - Read `docs/workload-catalog.md` for the workload classes the node supports.
 - Read `docs/backup-recovery.md` before making OS/driver/firmware changes.
+- See [[Scripts-and-Collectors]] for each script's outputs and exit codes.
