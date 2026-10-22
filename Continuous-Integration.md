@@ -6,7 +6,7 @@ and pushes to `main`, with `contents: read` permissions and per-ref concurrency 
 | Workflow | Job | What it runs |
 |---|---|---|
 | [portable-ci.yml](https://github.com/rmems/Ship-of-Theseus-Workstation/blob/8c2cb25/.github/workflows/portable-ci.yml) (#18) | `shellcheck` | Downloads ShellCheck v0.11.0 (SHA-256 verified), confirms the version, runs `shellcheck scripts/*.sh` |
-| [system-report.yml](https://github.com/rmems/Ship-of-Theseus-Workstation/blob/8c2cb25/.github/workflows/system-report.yml) (#13) | `validate` | Python 3.13, installs `requirements.txt`, runs `python -m unittest -v tests/test_theseus_report.py`, checks `scripts/theseus-report --help` |
+| [system-report.yml](https://github.com/rmems/Ship-of-Theseus-Workstation/blob/8c2cb25/.github/workflows/system-report.yml) (#13) | `validate` | Python 3.13, installs `requirements.txt`, runs `python -m unittest -v tests/test_theseus_report.py`, checks `scripts/theseus-report --help`; since #25 also runs the three provenance test files (`test_theseus_provenance.py`, `_policy.py`, `_schema.py`) and checks `scripts/theseus-provenance --help` |
 
 Actions are pinned to commit SHAs and checkout uses `persist-credentials: false`.
 

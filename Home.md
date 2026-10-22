@@ -18,13 +18,16 @@ reproducibility practices, and runbooks.
 - [[Getting-Started]] — clone, collect a baseline, generate a sanitized report, check runner health
 - [[Architecture]] — repo layout and the baseline → verify → report → runner-health evidence flow
 - [[Scripts-and-Collectors]] — every script under `scripts/`, its output, and exit behaviour
+- [[Provenance-Manifest]] — per-run environment provenance manifest (`theseus-provenance`), fields, and redaction rules
 - [[Runner-Operations]] — self-hosted runner rules, `runner-health.sh`, and recovery
 - [[Workload-Catalog]] — workload classes, execution mode, and provenance hooks
 - [[Change-Log]] — infrastructure change-log convention and entry format
 - [[Continuous-Integration]] — Portable CI (ShellCheck) and System report workflows
 
-## Recent changes (code HEAD `8c2cb25`)
+## Recent changes (code HEAD `d18450a`)
 
+- **#25** (issue #8) — `scripts/theseus-provenance` and `schemas/provenance-manifest.schema.json`: a per-run, privacy-minimal provenance manifest for telemetry, benchmark, and experiment results. See [[Provenance-Manifest]].
+- **#23** — `.cursor/environment.json` and `.cursor/install.sh` for Cursor cloud agents.
 - **#14** — `scripts/runner-health.sh`: self-hosted runner health check plus runbook updates.
 - **#15** — workload catalog gains **Execution mode** and **Provenance hook** columns.
 - **#16** — `docs/change-log.md`: infrastructure change-log convention (no entries yet).
@@ -40,6 +43,7 @@ reproducibility practices, and runbooks.
 - [docs/backup-recovery.md](https://github.com/rmems/Ship-of-Theseus-Workstation/blob/8c2cb25/docs/backup-recovery.md) — backup, recovery, and change procedure
 - [docs/workload-catalog.md](https://github.com/rmems/Ship-of-Theseus-Workstation/blob/8c2cb25/docs/workload-catalog.md) — workload catalog
 - [docs/change-log.md](https://github.com/rmems/Ship-of-Theseus-Workstation/blob/8c2cb25/docs/change-log.md) — infrastructure change log
+- [docs/provenance-manifest.md](https://github.com/rmems/Ship-of-Theseus-Workstation/blob/d18450a/docs/provenance-manifest.md) — per-run provenance manifest
 
 ## Engineering principles (short)
 
@@ -51,4 +55,4 @@ reproducibility practices, and runbooks.
 6. Independent work should create evidence.
 
 ---
-*Maintained by Wiki Keeper (Grok Bot), written from code at `8c2cb25`.*
+*Maintained by Wiki Keeper (Grok Bot), written from code at `d18450a`.*

@@ -4,6 +4,7 @@
 - [[Getting-Started]]
 - [[Architecture]]
 - [[Scripts-and-Collectors]]
+- [[Provenance-Manifest]]
 - [[Runner-Operations]]
 - [[Workload-Catalog]]
 - [[Change-Log]]
