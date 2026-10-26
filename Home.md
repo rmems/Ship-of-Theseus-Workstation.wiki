@@ -24,7 +24,10 @@ reproducibility practices, and runbooks.
 - [[Change-Log]] — infrastructure change-log convention and entry format
 - [[Continuous-Integration]] — Portable CI (ShellCheck) and System report workflows
 
-## Recent changes (code HEAD `d18450a`)
+## Recent changes (code HEAD `7fb4b4e`)
+
+- **#29** — fixed invalid YAML in `portable-ci.yml` (ShellCheck version check is now a block scalar) and silenced SC2329 in `runner-health.sh`. See [[Continuous-Integration]].
+- **#24** — `CLAUDE.md` (verified-command table, architecture map) and `.codacy.yml`; **#20** — `.coderabbit.yaml`; **#21** — `.agents/setup` Amp orb setup script.
 
 - **#25** (issue #8) — `scripts/theseus-provenance` and `schemas/provenance-manifest.schema.json`: a per-run, privacy-minimal provenance manifest for telemetry, benchmark, and experiment results. See [[Provenance-Manifest]].
 - **#23** — `.cursor/environment.json` and `.cursor/install.sh` for Cursor cloud agents.

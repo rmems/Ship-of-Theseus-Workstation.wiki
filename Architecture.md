@@ -3,11 +3,12 @@
 This repo is an evidence record, not an application. Its "architecture" is the set of collectors,
 schemas, runbooks, and CI that turn the physical node into timestamped, reviewable artifacts.
 
-## Repository layout (at `d18450a`)
+## Repository layout (at `7fb4b4e`)
 
 | Path | Contents |
 |---|---|
 | `README.md` | Hardware record, purpose, principles, CI summary |
+| `CLAUDE.md` | Claude-specific notes: a table of verified vs. not-run commands and a short architecture map; points to `README.md` and `docs/` instead of repeating them (#24). There is no `AGENTS.md` |
 | `configs/node-provenance.toml` | Provenance manifest template (schema 0.1): hardware record; software fields left blank until filled from a collected inventory |
 | `docs/` | `node-baseline.md`, `system-report.md`, `provenance-manifest.md`, `self-hosted-runner.md`, `backup-recovery.md`, `workload-catalog.md`, `change-log.md` |
 | `scripts/` | Collectors and checks (see [[Scripts-and-Collectors]]) |
@@ -15,6 +16,8 @@ schemas, runbooks, and CI that turn the physical node into timestamped, reviewab
 | `schemas/provenance-manifest.schema.json` | JSON Schema for the per-run provenance manifest (schema version 1.0.0, #25); see [[Provenance-Manifest]] |
 | `tests/` | `test_theseus_report.py` plus parser fixtures under `tests/fixtures/system-report/`; `test_theseus_provenance*.py` with fixtures under `tests/fixtures/provenance/` (#25) |
 | `.cursor/` | `environment.json` and `install.sh` for Cursor cloud agents (#23) |
+| `.agents/setup` | Amp orb setup script (Debian 12, CPU only): installs curl, pinned uv 0.13.5 with a Python 3.13 venv from `requirements.txt`, and pinned ShellCheck 0.11.0 (#21) |
+| `.coderabbit.yaml`, `.codacy.yml` | CodeRabbit review config (#20); Codacy `exclude_paths`, currently only `CLAUDE.md` (#24) |
 | `.github/workflows/` | `portable-ci.yml`, `system-report.yml` (see [[Continuous-Integration]]) |
 | `benchmarks/` | Default output location for collectors; not checked in at HEAD (README lists it under "Planned structure") |
 
