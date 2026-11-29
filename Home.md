@@ -58,4 +58,11 @@ reproducibility practices, and runbooks.
 6. Independent work should create evidence.
 
 ---
-*Maintained by Wiki Keeper (Grok Bot), written from code at `d18450a`.*
+
+## Latest documentation refresh
+
+- [Windows CPU temperature and dual boot](Scripts-and-Collectors#windows-cpu-temperature-and-dual-boot)
+- [Devin DeepWiki](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/Ship-of-Theseus-Workstation?branch=main)
+- [Repository revision reviewed](https://github.com/rmems/Ship-of-Theseus-Workstation/tree/c9387c78d963b1c5fb57c1abc90fa112e9ce3a80)
+
+*Wiki updates by Codex (OpenAI).*

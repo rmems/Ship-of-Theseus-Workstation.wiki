@@ -34,3 +34,9 @@ path (no report). The report header carries `collected_at_utc` and `command_fami
 | `identity` | Architecture, Fedora release, kernel, CPU topology, total memory, GPU model/VRAM/driver/capability, CUDA toolkit version, block-device model/size/transport |
 | `volatile` | Point-in-time values (e.g. available memory, uptime) |
 | `collection_status` | Per-source availability/failure with non-sensitive reason classes |
+
+## Windows CPU temperature and dual boot
+
+The collector includes an optional Windows CPU-temperature source and keeps the sensor bridge separate from the main collection loop. Interpret missing values as unavailable readings rather than zero. The workstation specification records Fedora as the primary environment and Windows 11 as the alternate boot on the Fanxiang drive. Use the node baseline and telemetry sources to distinguish observed inventory from a particular capture.
+
+[README.md](https://github.com/rmems/Ship-of-Theseus-Workstation/blob/c9387c78d963b1c5fb57c1abc90fa112e9ce3a80/README.md) | [docs/node-baseline.md](https://github.com/rmems/Ship-of-Theseus-Workstation/blob/c9387c78d963b1c5fb57c1abc90fa112e9ce3a80/docs/node-baseline.md) | [scripts/telemetry_sensors.py](https://github.com/rmems/Ship-of-Theseus-Workstation/blob/c9387c78d963b1c5fb57c1abc90fa112e9ce3a80/scripts/telemetry_sensors.py) | [scripts/windows-cpu-temperature/Program.cs](https://github.com/rmems/Ship-of-Theseus-Workstation/blob/c9387c78d963b1c5fb57c1abc90fa112e9ce3a80/scripts/windows-cpu-temperature/Program.cs)
