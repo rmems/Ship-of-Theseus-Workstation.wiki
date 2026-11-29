@@ -1,6 +1,8 @@
-![banner](images/banner.jpg)
-
 # Ship of Theseus | AI/HPC Research Node — Wiki
+
+![A purpose-built unbranded research workstation cutaway, modular hardware blocks and restrained sensor trails](assets/wiki-cover.png)
+
+*Wiki cover illustration by Codex (OpenAI).*
 
 **Ship-of-Theseus-Workstation** is the infrastructure record for the Ship of Theseus node: a
 single-node AI/HPC research workstation (AMD Ryzen 9 9950X, ASUS ProArt RTX 5080 16 GB, 64 GB
